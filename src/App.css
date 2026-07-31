@@ -4,14 +4,14 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --brand:      #6C2BD9;
-  --brand-2:    #A855F7;
-  --brand-dark: #4A1A9B;
-  --surface:    #0B0B14;
-  --surface-2:  #12121F;
-  --surface-3:  #1A1A2E;
+  --brand:      #D4A017;
+  --brand-2:    #FFD700;
+  --brand-dark: #A07800;
+  --surface:    #0A0A0A;
+  --surface-2:  #111111;
+  --surface-3:  #161616;
   --border:     rgba(255,255,255,0.08);
-  --text:       #C4C4D4;
+  --text:       #C4C4C4;
   --text-h:     #FFFFFF;
   --radius:     20px;
   font-family: 'Outfit', system-ui, sans-serif;
@@ -44,42 +44,29 @@ body {
   background: rgba(11,11,20,0.7);
 }
 
-.brand {
-  font-size: 22px;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  background: linear-gradient(90deg, var(--brand-2), #fff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.brand-logo {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+  /* El logo es negro/blanco — lo invertimos para que se vea bien sobre fondo negro */
+  filter: invert(1) brightness(1.1);
 }
 
 /* ─── Hero ───────────────────────────────────────────────────── */
 .hero-section {
   flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 60px;
+  text-align: center;
+  gap: 40px;
   padding: 80px 48px;
-  max-width: 1200px;
+  max-width: 900px;
   margin: 0 auto;
   width: 100%;
 }
 
-.hero-eyebrow {
-  display: inline-block;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--brand-2);
-  background: rgba(168,85,247,0.12);
-  border: 1px solid rgba(168,85,247,0.3);
-  border-radius: 100px;
-  padding: 6px 16px;
-  margin-bottom: 24px;
-}
+
 
 .hero-title {
   font-size: clamp(36px, 5vw, 64px);
@@ -87,23 +74,16 @@ body {
   line-height: 1.1;
   letter-spacing: -2px;
   color: var(--text-h);
-  margin-bottom: 24px;
 }
 
 .highlight {
-  background: linear-gradient(135deg, var(--brand-2) 0%, #E879F9 100%);
+  background: linear-gradient(135deg, var(--brand-2) 0%, #FFA500 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.hero-sub {
-  font-size: 17px;
-  line-height: 1.7;
-  color: var(--text);
-  max-width: 440px;
-  margin-bottom: 40px;
-}
+
 
 /* ─── CTA Button ─────────────────────────────────────────────── */
 .cta-btn {
@@ -116,21 +96,32 @@ body {
   font-weight: 700;
   letter-spacing: -0.3px;
   text-decoration: none;
-  color: #fff;
+  color: #000;
   background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
-  box-shadow: 0 0 40px rgba(168,85,247,0.4), 0 4px 20px rgba(0,0,0,0.4);
+  box-shadow: 0 0 40px rgba(255,215,0,0.35), 0 4px 20px rgba(0,0,0,0.4);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
   cursor: pointer;
 }
 
 .cta-btn:hover {
   transform: translateY(-3px) scale(1.03);
-  box-shadow: 0 0 60px rgba(168,85,247,0.6), 0 8px 30px rgba(0,0,0,0.5);
+  box-shadow: 0 0 60px rgba(255,215,0,0.55), 0 8px 30px rgba(0,0,0,0.5);
   filter: brightness(1.1);
 }
 
 .cta-btn:active {
   transform: translateY(0) scale(0.98);
+}
+
+/* ─── Variante verde ─────────────────────────────────────────── */
+.cta-btn--green {
+  color: #fff;
+  background: linear-gradient(135deg, #1DB954 0%, #25D366 100%);
+  box-shadow: 0 0 40px rgba(37,211,102,0.4), 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.cta-btn--green:hover {
+  box-shadow: 0 0 60px rgba(37,211,102,0.65), 0 8px 30px rgba(0,0,0,0.5);
 }
 
 .cta-arrow {
@@ -154,7 +145,7 @@ body {
 .image-glow {
   position: absolute;
   inset: -30px;
-  background: radial-gradient(ellipse at center, rgba(168,85,247,0.35) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(255,215,0,0.3) 0%, transparent 70%);
   border-radius: 50%;
   pointer-events: none;
   animation: pulse-glow 4s ease-in-out infinite;
@@ -210,17 +201,11 @@ body {
   .landing-header { padding: 20px 24px; }
 
   .hero-section {
-    grid-template-columns: 1fr;
     padding: 48px 24px;
-    gap: 40px;
-    text-align: center;
+    gap: 32px;
   }
 
-  .hero-image-wrapper { order: -1; }
-
   .hero-image { height: 300px; max-width: 100%; }
-
-  .hero-sub { margin: 0 auto 32px; }
 
   .badge-strip { gap: 20px; padding: 20px 24px; font-size: 13px; }
 }
