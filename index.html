@@ -2,6 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Si el hosting sirve este index para /catalogos (sin "/" final), lleva a la página de catálogos
+      if (location.pathname === '/catalogos') location.replace('/catalogos/' + location.search + location.hash);
+    </script>
     <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>NanoCaps – Gorras al Mayor</title>
