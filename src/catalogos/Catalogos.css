@@ -294,6 +294,69 @@ body {
   box-shadow: 0 1cqw 3cqw rgba(0,0,0,0.35);
 }
 
+/* ─── Catálogo + su WhatsApp ─────────────────────────────────── */
+.cat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cat-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #1DB954 0%, #25D366 100%);
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 0 24px rgba(37,211,102,0.25), 0 4px 14px rgba(0,0,0,0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cat-wa:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 36px rgba(37,211,102,0.45), 0 8px 20px rgba(0,0,0,0.4);
+  filter: brightness(1.05);
+}
+
+.cat-wa:active { transform: scale(0.98); }
+
+.cat-wa:focus-visible {
+  outline: 3px solid var(--brand-2);
+  outline-offset: 3px;
+}
+
+.cat-wa-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.cat-wa-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.cat-wa-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.cat-wa-num {
+  font-size: 15px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
 /* ─── Footer ─────────────────────────────────────────────────── */
 .cat-footer {
   margin-top: auto;
@@ -309,15 +372,25 @@ body {
   .cat-card { padding: 10px; gap: 10px; }
 }
 
+@media (max-width: 420px) {
+  .cat-wa { padding: 10px 8px; gap: 6px; }
+  .cat-wa-icon { width: 20px; height: 20px; }
+  .cat-wa-label { font-size: 10px; letter-spacing: 0.2px; }
+  .cat-wa-num { font-size: 13px; }
+}
+
 @media (max-width: 360px) {
   .cat-card-name { font-size: 13px; }
   .cat-card-arrow { display: none; }
+  .cat-wa-icon { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .cat-card,
   .cat-card-arrow,
+  .cat-wa,
   .cat-cover-photo img { transition: none; }
+  .cat-wa:hover,
   .cat-card:hover,
   .cat-card:hover .cat-card-arrow,
   .cat-card:hover .cat-cover-photo img { transform: none; }

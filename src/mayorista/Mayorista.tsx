@@ -49,7 +49,7 @@ const CATEGORIAS: Categoria[] = [
   { nombre: 'Top Quality Curva' },
   { nombre: 'Top Quality Plana' },
   { nombre: 'Unicolor' },
-  { nombre: 'Venezuela Top Quality', portada: 'venezuela' },
+  { nombre: 'Vzla y Beisbol LVBP TOP QUALITY' },
   { nombre: 'Venezuela Triple A', portada: 'venezuela' },
   { nombre: 'Westcol' },
 ]
