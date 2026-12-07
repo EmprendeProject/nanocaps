@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <script>
-      // Si el hosting sirve este index para /catalogos (sin "/" final), lleva a la página de catálogos
-      if (location.pathname === '/catalogos') location.replace('/catalogos/' + location.search + location.hash);
+      // Si el hosting sirve este index para /catalogos o /mayorista (sin "/" final), lleva a esa página
+      if (/^\/(catalogos|mayorista)$/.test(location.pathname)) location.replace(location.pathname + '/' + location.search + location.hash);
     </script>
     <link rel="icon" type="image/png" href="/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />

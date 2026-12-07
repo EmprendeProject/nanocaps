@@ -1,0 +1,169 @@
+/* Estilos propios de /mayorista. La base (tokens, perfil, tarjetas y
+   portada de texto) viene de ../catalogos/Catalogos.css */
+
+.may-page { max-width: 1040px; }
+
+/* ─── Grid ───────────────────────────────────────────────────── */
+.may-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+/* Barra con el nombre: reserva 2 líneas para que las portadas queden alineadas */
+.may-card-bar { min-height: 39px; }
+
+.may-card-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  white-space: normal;
+  font-size: 14px;
+  line-height: 1.25;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* ─── Portada con imagen ─────────────────────────────────────── */
+.may-cover {
+  aspect-ratio: 7 / 10;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #141414;
+}
+
+.may-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.may-card:hover .may-cover img { transform: scale(1.04); }
+
+/* ─── Portada solo texto (categorías sin imagen) ─────────────── */
+.may-cover--texto {
+  aspect-ratio: 7 / 10;
+  justify-content: center;
+  padding-bottom: 6cqw;
+}
+
+.may-cover--texto .cat-cover-handle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.may-cover--texto .cat-cover-title { margin-top: 0; font-size: 17cqw; }
+
+.may-cover-label {
+  max-width: 88cqw;
+  white-space: normal;
+  text-align: center;
+  font-size: 11cqw;
+  line-height: 1.05;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.may-cover-cta {
+  position: absolute;
+  bottom: 9cqw;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2.2cqw 5cqw;
+  border-radius: 100px;
+  background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
+  color: #000;
+  font-family: 'Outfit', system-ui, sans-serif;
+  font-size: clamp(9px, 4.6cqw, 14px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+/* ─── "Todas": tarjeta ancha ─────────────────────────────────── */
+.may-card--todas { grid-column: 1 / -1; }
+
+.may-card--todas .may-card-bar { min-height: 0; }
+
+.may-card--todas .may-card-name {
+  text-transform: uppercase;
+  font-size: 15px;
+  letter-spacing: 0.2px;
+}
+
+.may-todas-cover {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 32px 16px;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(255,215,0,0.25) 0%, transparent 60%),
+    radial-gradient(circle at 50% 30%, #2E2E2E 0%, #141414 55%, #0A0A0A 100%);
+  font-family: var(--cover-font);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-align: center;
+}
+
+.may-todas-watermark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(64px, 22vw, 200px);
+  color: rgba(255,255,255,0.035);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.may-todas-title {
+  position: relative;
+  font-size: clamp(34px, 10vw, 64px);
+  color: #fff;
+  text-shadow: 0 4px 16px rgba(0,0,0,0.5);
+}
+
+.may-todas-label {
+  position: relative;
+  padding: 4px 14px 6px;
+  background: #fff;
+  color: #000;
+  font-size: clamp(22px, 6.5vw, 40px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────── */
+@media (min-width: 640px) {
+  .may-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .may-todas-cover { padding: 44px 24px; }
+}
+
+@media (min-width: 960px) {
+  .may-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* En celular la flecha le quita espacio al nombre; toda la tarjeta ya es tocable */
+@media (max-width: 639px) {
+  .may-card:not(.may-card--todas) .cat-card-arrow { display: none; }
+}
+
+@media (max-width: 360px) {
+  .may-card-name { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .may-cover img { transition: none; }
+  .may-card:hover .may-cover img { transform: none; }
+}

@@ -11,6 +11,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL('./index.html', import.meta.url)),
         catalogos: fileURLToPath(new URL('./catalogos/index.html', import.meta.url)),
+        mayorista: fileURLToPath(new URL('./mayorista/index.html', import.meta.url)),
       },
     },
   },

@@ -1,4 +1,4 @@
-import logoNano from '../assets/LOGO NANO 2.png'
+import Perfil from './Perfil.tsx'
 import fotoMayorista from '../assets/fotos/catalogo-mayorista.jpg'
 import fotoDetal from '../assets/fotos/catalogo-detal.jpg'
 import './Catalogos.css'
@@ -56,14 +56,7 @@ function trackCatalogoClick(catalogo: Catalogo) {
 function Catalogos() {
   return (
     <main className="cat-page">
-      <header className="cat-profile">
-        <div className="cat-avatar">
-          <img src={logoNano} alt="NanoCaps" />
-        </div>
-        <h1 className="cat-brand">NanoCaps</h1>
-        <p className="cat-handle-text">@_nanocaps</p>
-        <p className="cat-hint">Toca un catálogo para verlo 👇</p>
-      </header>
+      <Perfil hint="Toca un catálogo para verlo 👇" />
 
       <section className="cat-grid" aria-label="Catálogos">
         {CATALOGOS.map((catalogo) => (
