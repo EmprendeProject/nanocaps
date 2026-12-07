@@ -23,6 +23,12 @@ type Catalogo = {
     /** Número tal como se muestra en pantalla */
     numero: string
   }
+  /** Eventos personalizados del Meta Pixel: uno por botón, para ver en el
+   *  Administrador de eventos exactamente cuál tocaron */
+  eventos: {
+    catalogo: string
+    whatsapp: string
+  }
 }
 
 // Para agregar un catálogo nuevo, añade un objeto a esta lista.
@@ -36,6 +42,7 @@ const CATALOGOS: Catalogo[] = [
     url: 'https://cataly.shop/nano-caps-mayorista',
     foto: fotoMayorista,
     whatsapp: { url: 'https://wa.link/q0zi8b', numero: '+58 424 214 2678' },
+    eventos: { catalogo: 'ClickCatalogoMayorista', whatsapp: 'ClickWhatsappMayorista' },
   },
   {
     id: 'detal',
@@ -46,30 +53,35 @@ const CATALOGOS: Catalogo[] = [
     url: 'https://cataly.shop/nano-caps',
     foto: fotoDetal,
     whatsapp: { url: 'https://wa.link/8vgfge', numero: '+58 412 310 4486' },
+    eventos: { catalogo: 'ClickCatalogoDetal', whatsapp: 'ClickWhatsappDetal' },
   },
 ]
 
+// Cada toque envía 2 eventos al pixel:
+//  - uno estándar (ViewContent / Contact) para optimizar anuncios
+//  - uno personalizado con el nombre del botón (ej. ClickWhatsappDetal)
 function trackCatalogoClick(catalogo: Catalogo) {
   if (typeof fbq !== 'undefined') {
     fbq('track', 'ViewContent', {
       content_name: `Catálogo ${catalogo.nombre}`,
       content_category: 'Catálogo',
     });
-    fbq('trackCustom', 'AbrirCatalogo', {
+    fbq('trackCustom', catalogo.eventos.catalogo, {
       catalogo: catalogo.id,
+      boton: 'catalogo',
     });
   }
 }
 
 function trackWhatsappClick(catalogo: Catalogo) {
   if (typeof fbq !== 'undefined') {
-    // Evento estándar de Meta: Contact
     fbq('track', 'Contact', {
       content_name: `WhatsApp ${catalogo.nombre}`,
       content_category: 'WhatsApp',
     });
-    fbq('trackCustom', 'ClickWhatsappCatalogo', {
+    fbq('trackCustom', catalogo.eventos.whatsapp, {
       catalogo: catalogo.id,
+      boton: 'whatsapp',
     });
   }
 }
