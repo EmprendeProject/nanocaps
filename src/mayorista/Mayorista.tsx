@@ -22,6 +22,7 @@ type Categoria = {
 const CATEGORIAS: Categoria[] = [
   { nombre: 'Alevate' },
   { nombre: 'Animales Gorin Bros' },
+  { nombre: 'Bass Pro / Cat / John Deere' },
   { nombre: 'Beisbol Venezolano Triple A' },
   { nombre: 'Beisbolera Curva Triple A' },
   { nombre: 'Beisbolera Plana Triple A' },

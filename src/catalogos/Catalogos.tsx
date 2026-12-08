@@ -15,6 +15,7 @@ type Catalogo = {
   /** Texto dentro de la etiqueta blanca de la portada */
   etiqueta: string
   emoji: string
+  /** Link externo (https://…) se abre en pestaña nueva; una ruta del sitio (/…) en la misma */
   url: string
   foto: string
   /** Contacto de WhatsApp que se muestra debajo del catálogo */
@@ -39,7 +40,7 @@ const CATALOGOS: Catalogo[] = [
     titulo: 'CATÁLOGO',
     etiqueta: 'MAYORISTA',
     emoji: '📦',
-    url: 'https://cataly.shop/nano-caps-mayorista',
+    url: '/mayorista/',
     foto: fotoMayorista,
     whatsapp: { url: 'https://wa.link/q0zi8b', numero: '+58 424 214 2678' },
     eventos: { catalogo: 'ClickCatalogoMayorista', whatsapp: 'ClickWhatsappMayorista' },
@@ -56,6 +57,8 @@ const CATALOGOS: Catalogo[] = [
     eventos: { catalogo: 'ClickCatalogoDetal', whatsapp: 'ClickWhatsappDetal' },
   },
 ]
+
+const esExterno = (url: string) => /^https?:\/\//.test(url)
 
 // Cada toque envía 2 eventos al pixel:
 //  - uno estándar (ViewContent / Contact) para optimizar anuncios
@@ -96,11 +99,10 @@ function Catalogos() {
           <div className="cat-item" key={catalogo.id}>
             <a
               href={catalogo.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              {...(esExterno(catalogo.url) && { target: '_blank', rel: 'noopener noreferrer' })}
               className="cat-card"
               id={`catalogo-${catalogo.id}`}
-              aria-label={`Ver catálogo ${catalogo.nombre.toLowerCase()} (se abre en una pestaña nueva)`}
+              aria-label={`Ver catálogo ${catalogo.nombre.toLowerCase()}${esExterno(catalogo.url) ? ' (se abre en una pestaña nueva)' : ''}`}
               onClick={() => trackCatalogoClick(catalogo)}
             >
               <div className="cat-card-bar">
